@@ -1,346 +1,98 @@
 <!DOCTYPE html>
-<html lang="id">
+<html lang="id" class="scroll-smooth">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Portofolio - Lalu Muhammad Akbar Zamzami</title>
-    <style>
-        /* Reset & Gaya Dasar */
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-            scroll-behavior: smooth;
-        }
-
-        body {
-            background-color: #f4f7f6;
-            color: #333;
-            line-height: 1.6;
-        }
-
-        /* Navigasi */
-        header {
-            background-color: #1e293b;
-            color: #fff;
-            padding: 1rem 5%;
-            position: sticky;
-            top: 0;
-            z-index: 1000;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
-        }
-
-        .logo {
-            font-size: 1.3rem;
-            font-weight: bold;
-            color: #38bdf8;
-        }
-
-        nav ul {
-            list-style: none;
-            display: flex;
-            gap: 20px;
-        }
-
-        nav a {
-            color: #f8fafc;
-            text-decoration: none;
-            font-weight: 500;
-            transition: color 0.3s;
-        }
-
-        nav a:hover {
-            color: #38bdf8;
-        }
-
-        /* Bagian Hero / Beranda */
-        .hero {
-            background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 100%);
-            color: white;
-            text-align: center;
-            padding: 100px 20px;
-        }
-
-        .hero img {
-            width: 150px;
-            height: 150px;
-            border-radius: 50%;
-            object-fit: cover;
-            border: 4px solid #38bdf8;
-            margin-bottom: 20px;
-            background-color: #cbd5e1;
-        }
-
-        .hero h1 {
-            font-size: 2.5rem;
-            margin-bottom: 10px;
-        }
-
-        .hero .nim-badge {
-            display: inline-block;
-            background-color: #38bdf8;
-            color: #0f172a;
-            padding: 5px 15px;
-            border-radius: 20px;
-            font-weight: bold;
-            font-size: 1rem;
-            margin-bottom: 15px;
-        }
-
-        .hero p {
-            font-size: 1.1rem;
-            max-width: 600px;
-            margin: 0 auto 25px;
-            color: #cbd5e1;
-        }
-
-        .btn {
-            display: inline-block;
-            background-color: #38bdf8;
-            color: #0f172a;
-            padding: 10px 25px;
-            border-radius: 5px;
-            text-decoration: none;
-            font-weight: bold;
-            transition: background 0.3s;
-        }
-
-        .btn:hover {
-            background-color: #0284c7;
-            color: white;
-        }
-
-        /* Container Umum */
-        section {
-            padding: 60px 10%;
-        }
-
-        h2 {
-            text-align: center;
-            font-size: 2rem;
-            margin-bottom: 40px;
-            color: #0f172a;
-            position: relative;
-        }
-
-        h2::after {
-            content: '';
-            display: block;
-            width: 60px;
-            height: 4px;
-            background: #38bdf8;
-            margin: 10px auto 0;
-            border-radius: 2px;
-        }
-
-        /* Biodata / Tentang Saya */
-        .about-card {
-            background: white;
-            padding: 30px;
-            border-radius: 10px;
-            box-shadow: 0 4px 6px rgba(0,0,0,0.05);
-            max-width: 800px;
-            margin: 0 auto;
-        }
-
-        .biodata-table {
-            width: 100%;
-            border-collapse: collapse;
-            margin-top: 20px;
-        }
-
-        .biodata-table td {
-            padding: 12px 10px;
-            border-bottom: 1px solid #e2e8f0;
-        }
-
-        .biodata-table td:first-child {
-            font-weight: bold;
-            width: 35%;
-            color: #475569;
-        }
-
-        /* Keahlian / Skills */
-        .skills-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-            gap: 20px;
-            max-width: 900px;
-            margin: 0 auto;
-        }
-
-        .skill-item {
-            background: white;
-            padding: 20px;
-            border-radius: 8px;
-            text-align: center;
-            box-shadow: 0 4px 6px rgba(0,0,0,0.05);
-            border-top: 4px solid #38bdf8;
-        }
-
-        /* Portofolio / Tugas */
-        .portfolio-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-            gap: 25px;
-        }
-
-        .card {
-            background: white;
-            border-radius: 10px;
-            overflow: hidden;
-            box-shadow: 0 4px 6px rgba(0,0,0,0.05);
-            transition: transform 0.3s;
-        }
-
-        .card:hover {
-            transform: translateY(-5px);
-        }
-
-        .card-body {
-            padding: 20px;
-        }
-
-        .card-body h3 {
-            margin-bottom: 10px;
-            color: #1e293b;
-        }
-
-        /* Kontak & Footer */
-        .contact {
-            background-color: #e2e8f0;
-            text-align: center;
-        }
-
-        footer {
-            background-color: #0f172a;
-            color: #94a3b8;
-            text-align: center;
-            padding: 20px;
-            font-size: 0.9rem;
-        }
-
-        /* Responsif HP */
-        @media (max-width: 600px) {
-            header {
-                flex-direction: column;
-                gap: 10px;
-            }
-            .hero h1 {
-                font-size: 1.8rem;
-            }
-        }
-    </style>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Akbar.id — Lalu Muhammad Akbar Zamzami</title>
+  <script src="https://tailwindcss.com"></script>
+  <script>tailwind.config = { darkMode: 'class' }</script>
+  <link href="https://googleapis.com" rel="stylesheet">
+  <style>body { font-family: 'Plus Jakarta Sans', sans-serif; }</style>
 </head>
-<body>
+<body class="bg-[#F8FAFC] text-slate-900 dark:bg-slate-950 dark:text-slate-100 transition-colors duration-300 antialiased">
 
-    <!-- Navigasi -->
-    <header>
-        <div class="logo">AkbarZamzami.</div>
-        <nav>
-            <ul>
-                <li><a href="#beranda">Beranda</a></li>
-                <li><a href="#tentang">Biodata</a></li>
-                <li><a href="#keahlian">Keahlian</a></li>
-                <li><a href="#tugas">Tugas & Proyek</a></li>
-                <li><a href="#kontak">Kontak</a></li>
-            </ul>
-        </nav>
-    </header>
+  <div id="toast" class="fixed bottom-6 right-6 z-50 hidden items-center gap-2 rounded-xl bg-[#0F764A] px-4 py-3 text-sm font-semibold text-white shadow-lg">
+    <span id="toastMsg">✓ Berhasil disalin!</span>
+  </div>
 
-    <!-- Beranda -->
-    <section id="beranda" class="hero">
-        <!-- Ganti 'foto-profil.jpg' dengan nama file foto Anda sendiri -->
-        <img src="https://placeholder.com" alt="Foto Profil Lalu Muhammad Akbar Zamzami">
-        <h1>Lalu Muhammad Akbar Zamzami</h1>
-        <div class="nim-badge">NIM: 240504060</div>
-        <p>Selamat datang di website portofolio pribadi saya. Halaman ini dibuat untuk mendokumentasikan profil, keahlian, dan tugas kuliah pemrograman web.</p>
-        <a href="#tentang" class="btn">Lihat Profil Lengkap</a>
-    </section>
+  <header class="sticky top-0 z-40 border-b border-slate-200/70 bg-white/90 backdrop-blur-md dark:border-slate-800 dark:bg-slate-950/90">
+    <div class="mx-auto flex max-w-5xl items-center justify-between px-5 py-4">
+      <a href="#" class="flex items-center gap-2.5">
+        <span class="flex h-9 w-9 items-center justify-center rounded-xl bg-[#0F764A] text-base font-extrabold text-white">A</span>
+        <span class="text-xl font-extrabold tracking-tight text-slate-900 dark:text-white">Akbar<span class="text-[#0F764A] dark:text-emerald-400">.id</span></span>
+      </a>
+      <nav class="hidden md:flex items-center gap-7 text-sm font-semibold text-slate-600 dark:text-slate-300">
+        <a href="#tentang" class="hover:text-[#0F764A] transition">Tentang</a>
+        <a href="#keahlian" class="hover:text-[#0F764A] transition">Keahlian</a>
+        <a href="#proyek" class="hover:text-[#0F764A] transition">Portofolio</a>
+        <a href="#kontak" class="hover:text-[#0F764A] transition">Kontak</a>
+      </nav>
+      <button onclick="document.documentElement.classList.toggle('dark')" aria-label="Ubah Tema" class="flex h-10 w-10 items-center justify-center rounded-full border border-slate-200 bg-white text-slate-700 hover:bg-slate-100 dark:border-slate-800 dark:bg-slate-900 dark:text-slate-200 transition">
+        <svg class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z" /></svg>
+      </button>
+    </div>
+  </header>
 
-    <!-- Biodata -->
-    <section id="tentang">
-        <h2>Biodata Mahasiswa</h2>
-        <div class="about-card">
-            <p>Halo! Saya adalah mahasiswa aktif yang sedang mendalami pengembangan web dan teknologi informasi. Berikut adalah informasi singkat mengenai data diri saya:</p>
-            <table class="biodata-table">
-                <tr>
-                    <td>Nama Lengkap</td>
-                    <td>: Lalu Muhammad Akbar Zamzami</td>
-                </tr>
-                <tr>
-                    <td>NIM</td>
-                    <td>: 240504060</td>
-                </tr>
-                <tr>
-                    <td>Program Studi</td>
-                    <td>: Teknik Informatika / Sistem Informasi *(Sesuaikan)*</td>
-                </tr>
-                <tr>
-                    <td>Universitas</td>
-                    <td>: Nama Universitas Anda *(Sesuaikan)*</td>
-                </tr>
-                <tr>
-                    <td>Domisili</td>
-                    <td>: Mataram, Nusa Tenggara Barat</td>
-                </tr>
-                <tr>
-                    <td>Hobi</td>
-                    <td>: Coding, Olahraga, Desain Web</td>
-                </tr>
-            </table>
-        </div>
-    </section>
+  <section class="mx-auto max-w-5xl px-5 pt-12 pb-16 sm:pt-20 sm:pb-24">
+    <div class="max-w-2xl space-y-6">
+      <div class="inline-flex items-center gap-2 rounded-full border border-emerald-200 bg-emerald-50/80 px-4 py-1.5 text-xs font-semibold text-[#0F764A] dark:border-emerald-900/60 dark:bg-emerald-950/50 dark:text-emerald-400">
+        <span class="h-2 w-2 rounded-full bg-[#10B981]"></span>
+        Terbuka untuk Kolaborasi Bisnis & Organisasi
+      </div>
+      <h1 class="text-4xl font-extrabold tracking-tight text-slate-900 dark:text-white sm:text-5xl leading-[1.15]">
+        Halo, Saya <span class="text-[#0F764A] dark:text-emerald-400">Lalu Muhammad Akbar Zamzami.</span>
+      </h1>
+      <p class="text-lg font-semibold text-slate-800 dark:text-slate-200">
+        Mahasiswa Kewirausahaan — FEBI UIN Mataram (NIM: 240504060).
+      </p>
+      <p class="text-base leading-relaxed text-slate-600 dark:text-slate-400">
+        Saya berfokus pada pengembangan model bisnis kreatif, pemasaran digital, dan pemberdayaan UMKM lokal yang berlandaskan nilai ekonomi syariah dan inovasi modern.
+      </p>
+      <div class="flex flex-col sm:flex-row gap-3.5 pt-2">
+        <a href="#proyek" class="inline-flex items-center justify-center rounded-xl bg-[#0F764A] px-6 py-3.5 text-sm font-bold text-white shadow-sm hover:bg-emerald-800 transition">Lihat Proyek & Karya</a>
+        <a href="https://wa.me" target="_blank" class="inline-flex items-center justify-center rounded-xl border border-slate-200 bg-white px-6 py-3.5 text-sm font-bold text-slate-800 hover:bg-slate-50 dark:border-slate-800 dark:bg-slate-900 dark:text-slate-200 transition">WhatsApp 082340550519</a>
+      </div>
+    </div>
 
-    <!-- Keahlian -->
-    <section id="keahlian">
-        <h2>Keahlian & Minat</h2>
-        <div class="skills-grid">
-            <div class="skill-item">
-                <h3>HTML5 & CSS3</h3>
-                <p>Membangun struktur dan tata letak halaman web yang responsif.</p>
-            </div>
-            <div class="skill-item">
-                <h3>JavaScript Dasar</h3>
-                <p>Membuat interaksi dinamis pada sisi klien (frontend).</p>
-            </div>
-            <div class="skill-item">
-                <h3>Git & GitHub</h3>
-                <p>Manajemen versi kode dan hosting proyek menggunakan GitHub Pages.</p>
-            </div>
-        </div>
-    </section>
+    <div class="mt-14 grid grid-cols-3 gap-4 border-t border-slate-200/80 pt-8 dark:border-slate-800 max-w-2xl">
+      <div><p class="text-2xl font-extrabold text-slate-900 dark:text-white">FEBI</p><p class="mt-1 text-xs font-medium text-slate-500 dark:text-slate-400">UIN Mataram</p></div>
+      <div><p class="text-2xl font-extrabold text-slate-900 dark:text-white">5+</p><p class="mt-1 text-xs font-medium text-slate-500 dark:text-slate-400">Konsep & Rencana Bisnis</p></div>
+      <div><p class="text-2xl font-extrabold text-slate-900 dark:text-white">100%</p><p class="mt-1 text-xs font-medium text-slate-500 dark:text-slate-400">Semangat Berinovasi</p></div>
+    </div>
+  </section>
 
-    <!-- Tugas / Portofolio -->
-    <section id="tugas">
-        <h2>Tugas & Proyek Kuliah</h2>
-        <div class="portfolio-grid">
-            <div class="card">
-                <div class="card-body">
-                    <h3>Tugas 1: Website Profil</h3>
-                    <p>Membuat halaman profil pribadi statis menggunakan HTML dan CSS murni serta melakukan hosting di GitHub Pages.</p>
-                </div>
-            </div>
-            <div class="card">
-                <div class="card-body">
-                    <h3>Tugas 2: Form Registrasi</h3>
-                    <p>Perancangan antarmuka formulir pendaftaran mahasiswa baru yang rapi dan mudah digunakan.</p>
-                </div>
-            </div>
-            <div class="card">
-                <div class="card-body">
-                    <h3>Tugas 3: Kalkulator Sederhana</h3>
-                    <p>Implementasi logika dasar pemrograman menggunakan JavaScript untuk perhitungan aritmatika.</p>
-                </div>
-            </div>
-        </div>
-    </section>
+  <section id="tentang" class="border-t border-slate-200/70 bg-white py-16 dark:border-slate-800 dark:bg-slate-900/40">
+    <div class="mx-auto max-w-5xl px-5">
+      <div class="max-w-2xl space-y-4">
+        <p class="text-xs font-extrabold uppercase tracking-widest text-[#0F764A] dark:text-emerald-400">Tentang Saya</p>
+        <h2 class="text-3xl font-extrabold tracking-tight text-slate-900 dark:text-white sm:text-4xl leading-tight">Mengubah Peluang Menjadi Usaha yang Berdampak</h2>
+        <p class="text-base leading-relaxed text-slate-600 dark:text-slate-300">
+          Halo! Saya <strong class="font-bold text-slate-900 dark:text-white">Lalu Muhammad Akbar Zamzami</strong>, biasa dipanggil <strong class="font-bold text-slate-900 dark:text-white">Akbar</strong>. Saat ini saya menempuh pendidikan di Program Studi Kewirausahaan, Fakultas Ekonomi dan Bisnis Islam (FEBI), Universitas Islam Negeri (UIN) Mataram dengan NIM <strong class="font-bold text-slate-900 dark:text-white">240504060</strong>.
+        </p>
+        <p class="text-base leading-relaxed text-slate-600 dark:text-slate-300">
+          Berasal dari Mataram, Nusa Tenggara Barat, saya memiliki ketertarikan besar dalam membangun usaha dari nol, menyusun strategi pemasaran digital, serta membantu pelaku usaha lokal naik kelas melalui pemanfaatan teknologi dan manajemen bisnis yang terstruktur.
+        </p>
+      </div>
 
-    <!-- Kontak -->
-    <section id="kontak" class="contact">
-        <h2>Hubungi Saya</h2>
-        <p style="margin-bottom: 20px;">Ingin berdiskusi atau berkolaborasi dalam proyek kuliah? Silakan hubungi melalui kontak di bawah ini:</p>
+      <div class="mt-10 grid gap-4 sm:grid-cols-2">
+        <div class="rounded-2xl border border-slate-200/80 bg-[#F8FAFC] p-5 dark:border-slate-800 dark:bg-slate-900"><p class="text-xs font-medium text-slate-500 dark:text-slate-400">Domisili</p><p class="mt-1 text-base font-bold text-slate-900 dark:text-white">Mataram, Nusa Tenggara Barat</p></div>
+        <div class="rounded-2xl border border-slate-200/80 bg-[#F8FAFC] p-5 dark:border-slate-800 dark:bg-slate-900"><p class="text-xs font-medium text-slate-500 dark:text-slate-400">Email</p><p class="mt-1 text-base font-bold text-slate-900 dark:text-white break-all">zamzamiakbar72@gmail.com</p></div>
+        <div class="rounded-2xl border border-slate-200/80 bg-[#F8FAFC] p-5 dark:border-slate-800 dark:bg-slate-900"><p class="text-xs font-medium text-slate-500 dark:text-slate-400">Pendidikan</p><p class="mt-1 text-base font-bold text-slate-900 dark:text-white">Kewirausahaan — FEBI UIN Mataram</p></div>
+        <div class="rounded-2xl border border-slate-200/80 bg-[#F8FAFC] p-5 dark:border-slate-800 dark:bg-slate-900"><p class="text-xs font-medium text-slate-500 dark:text-slate-400">WhatsApp & Instagram</p><p class="mt-1 text-base font-bold text-slate-900 dark:text-white">082340550519 &bull; @akbarzamzami</p></div>
+      </div>
+
+      <div class="mt-6 grid gap-4 sm:grid-cols-2">
+        <div class="rounded-2xl border border-slate-200/80 bg-white p-6 shadow-sm dark:border-slate-800 dark:bg-slate-900"><h3 class="text-lg font-extrabold text-slate-900 dark:text-white">Perencanaan Bisnis</h3><p class="mt-2 text-sm leading-relaxed text-slate-600 dark:text-slate-400">Menyusun Business Model Canvas (BMC), riset pasar, dan analisis kelayakan usaha secara terukur.</p></div>
+        <div class="rounded-2xl border border-slate-200/80 bg-white p-6 shadow-sm dark:border-slate-800 dark:bg-slate-900"><h3 class="text-lg font-extrabold text-slate-900 dark:text-white">Pemasaran Digital</h3><p class="mt-2 text-sm leading-relaxed text-slate-600 dark:text-slate-400">Optimalisasi media sosial, branding produk, dan strategi promosi untuk menjangkau lebih banyak pelanggan.</p></div>
+        <div class="rounded-2xl border border-slate-200/80 bg-white p-6 shadow-sm dark:border-slate-800 dark:bg-slate-900"><h3 class="text-lg font-extrabold text-slate-900 dark:text-white">Ekonomi Kreatif</h3><p class="mt-2 text-sm leading-relaxed text-slate-600 dark:text-slate-400">Mengangkat potensi produk lokal Lombok dengan kemasan dan nilai jual yang kompetitif.</p></div>
+        <div class="rounded-2xl border border-slate-200/80 bg-white p-6 shadow-sm dark:border-slate-800 dark:bg-slate-900"><h3 class="text-lg font-extrabold text-slate-900 dark:text-white">Etika Bisnis Islam</h3><p class="mt-2 text-sm leading-relaxed text-slate-600 dark:text-slate-400">Mengedepankan prinsip kejujuran, keberkahan, dan keberlanjutan dalam setiap aktivitas usaha.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="keahlian" class="py-16">
+    <div class="mx-auto max-w-5xl px-5">
+      <p class="text-xs font-extrabold uppercase tracking-widest text-[#0F764A] dark:text-emerald-400">Keahlian & Fokus</p>
+      <h2 class="mt-2 text-3xl font-extrabold tracking-tight text-slate-900 dark:text-white sm:text-4xl">Kompetensi yang Saya Kembangkan</h2>
+      <div class="mt-8 grid grid-cols-2 gap-4 sm:grid-cols-4">
+        <div class="rounded-2xl border border-slate-200/80 bg-white p-5 shadow-sm dark:border-slate-800 dark:bg-slate-900"><h3 class="text-base font-extrabold text-slate-900 dark:text-white">Business Model Canvas</h3><p class="mt-1.5 text-xs text-slate-500 dark:text-slate-400">Perancangan Ide Bisnis</p></div>
