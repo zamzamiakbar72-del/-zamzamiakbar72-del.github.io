@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portofolio - Lalu Muhammad Akbar Zamzami</title>
+    <style>
+        /* Reset & Gaya Dasar */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background-color: #f4f7f6;
+            color: #333;
+            line-height: 1.6;
+        }
+
+        /* Navigasi */
+        header {
+            background-color: #1e293b;
+            color: #fff;
+            padding: 1rem 5%;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        .logo {
+            font-size: 1.3rem;
+            font-weight: bold;
+            color: #38bdf8;
+        }
+
+        nav ul {
+            list-style: none;
+            display: flex;
+            gap: 20px;
+        }
+
+        nav a {
+            color: #f8fafc;
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+
+        nav a:hover {
+            color: #38bdf8;
+        }
+
+        /* Bagian Hero / Beranda */
+        .hero {
+            background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 100%);
+            color: white;
+            text-align: center;
+            padding: 100px 20px;
+        }
+
+        .hero img {
+            width: 150px;
+            height: 150px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 4px solid #38bdf8;
+            margin-bottom: 20px;
+            background-color: #cbd5e1;
+        }
+
+        .hero h1 {
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+        }
+
+        .hero .nim-badge {
+            display: inline-block;
+            background-color: #38bdf8;
+            color: #0f172a;
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-weight: bold;
+            font-size: 1rem;
+            margin-bottom: 15px;
+        }
+
+        .hero p {
+            font-size: 1.1rem;
+            max-width: 600px;
+            margin: 0 auto 25px;
+            color: #cbd5e1;
+        }
+
+        .btn {
+            display: inline-block;
+            background-color: #38bdf8;
+            color: #0f172a;
+            padding: 10px 25px;
+            border-radius: 5px;
+            text-decoration: none;
+            font-weight: bold;
+            transition: background 0.3s;
+        }
+
+        .btn:hover {
+            background-color: #0284c7;
+            color: white;
+        }
+
+        /* Container Umum */
+        section {
+            padding: 60px 10%;
+        }
+
+        h2 {
+            text-align: center;
+            font-size: 2rem;
+            margin-bottom: 40px;
+            color: #0f172a;
+            position: relative;
+        }
+
+        h2::after {
+            content: '';
+            display: block;
+            width: 60px;
+            height: 4px;
+            background: #38bdf8;
+            margin: 10px auto 0;
+            border-radius: 2px;
+        }
+
+        /* Biodata / Tentang Saya */
+        .about-card {
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .biodata-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 20px;
+        }
+
+        .biodata-table td {
+            padding: 12px 10px;
+            border-bottom: 1px solid #e2e8f0;
+        }
+
+        .biodata-table td:first-child {
+            font-weight: bold;
+            width: 35%;
+            color: #475569;
+        }
+
+        /* Keahlian / Skills */
+        .skills-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        .skill-item {
+            background: white;
+            padding: 20px;
+            border-radius: 8px;
+            text-align: center;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+            border-top: 4px solid #38bdf8;
+        }
+
+        /* Portofolio / Tugas */
+        .portfolio-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 25px;
+        }
+
+        .card {
+            background: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+            transition: transform 0.3s;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+        }
+
+        .card-body {
+            padding: 20px;
+        }
+
+        .card-body h3 {
+            margin-bottom: 10px;
+            color: #1e293b;
+        }
+
+        /* Kontak & Footer */
+        .contact {
+            background-color: #e2e8f0;
+            text-align: center;
+        }
+
+        footer {
+            background-color: #0f172a;
+            color: #94a3b8;
+            text-align: center;
+            padding: 20px;
+            font-size: 0.9rem;
+        }
+
+        /* Responsif HP */
+        @media (max-width: 600px) {
+            header {
+                flex-direction: column;
+                gap: 10px;
+            }
+            .hero h1 {
+                font-size: 1.8rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Navigasi -->
+    <header>
+        <div class="logo">AkbarZamzami.</div>
+        <nav>
+            <ul>
+                <li><a href="#beranda">Beranda</a></li>
+                <li><a href="#tentang">Biodata</a></li>
+                <li><a href="#keahlian">Keahlian</a></li>
+                <li><a href="#tugas">Tugas & Proyek</a></li>
+                <li><a href="#kontak">Kontak</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- Beranda -->
+    <section id="beranda" class="hero">
+        <!-- Ganti 'foto-profil.jpg' dengan nama file foto Anda sendiri -->
+        <img src="https://placeholder.com" alt="Foto Profil Lalu Muhammad Akbar Zamzami">
+        <h1>Lalu Muhammad Akbar Zamzami</h1>
+        <div class="nim-badge">NIM: 240504060</div>
+        <p>Selamat datang di website portofolio pribadi saya. Halaman ini dibuat untuk mendokumentasikan profil, keahlian, dan tugas kuliah pemrograman web.</p>
+        <a href="#tentang" class="btn">Lihat Profil Lengkap</a>
+    </section>
+
+    <!-- Biodata -->
+    <section id="tentang">
+        <h2>Biodata Mahasiswa</h2>
+        <div class="about-card">
+            <p>Halo! Saya adalah mahasiswa aktif yang sedang mendalami pengembangan web dan teknologi informasi. Berikut adalah informasi singkat mengenai data diri saya:</p>
+            <table class="biodata-table">
+                <tr>
+                    <td>Nama Lengkap</td>
+                    <td>: Lalu Muhammad Akbar Zamzami</td>
+                </tr>
+                <tr>
+                    <td>NIM</td>
+                    <td>: 240504060</td>
+                </tr>
+                <tr>
+                    <td>Program Studi</td>
+                    <td>: Teknik Informatika / Sistem Informasi *(Sesuaikan)*</td>
+                </tr>
+                <tr>
+                    <td>Universitas</td>
+                    <td>: Nama Universitas Anda *(Sesuaikan)*</td>
+                </tr>
+                <tr>
+                    <td>Domisili</td>
+                    <td>: Mataram, Nusa Tenggara Barat</td>
+                </tr>
+                <tr>
+                    <td>Hobi</td>
+                    <td>: Coding, Olahraga, Desain Web</td>
+                </tr>
+            </table>
+        </div>
+    </section>
+
+    <!-- Keahlian -->
+    <section id="keahlian">
+        <h2>Keahlian & Minat</h2>
+        <div class="skills-grid">
+            <div class="skill-item">
+                <h3>HTML5 & CSS3</h3>
+                <p>Membangun struktur dan tata letak halaman web yang responsif.</p>
+            </div>
+            <div class="skill-item">
+                <h3>JavaScript Dasar</h3>
+                <p>Membuat interaksi dinamis pada sisi klien (frontend).</p>
+            </div>
+            <div class="skill-item">
+                <h3>Git & GitHub</h3>
+                <p>Manajemen versi kode dan hosting proyek menggunakan GitHub Pages.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Tugas / Portofolio -->
+    <section id="tugas">
+        <h2>Tugas & Proyek Kuliah</h2>
+        <div class="portfolio-grid">
+            <div class="card">
+                <div class="card-body">
+                    <h3>Tugas 1: Website Profil</h3>
+                    <p>Membuat halaman profil pribadi statis menggunakan HTML dan CSS murni serta melakukan hosting di GitHub Pages.</p>
+                </div>
+            </div>
+            <div class="card">
+                <div class="card-body">
+                    <h3>Tugas 2: Form Registrasi</h3>
+                    <p>Perancangan antarmuka formulir pendaftaran mahasiswa baru yang rapi dan mudah digunakan.</p>
+                </div>
+            </div>
+            <div class="card">
+                <div class="card-body">
+                    <h3>Tugas 3: Kalkulator Sederhana</h3>
+                    <p>Implementasi logika dasar pemrograman menggunakan JavaScript untuk perhitungan aritmatika.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Kontak -->
+    <section id="kontak" class="contact">
+        <h2>Hubungi Saya</h2>
+        <p style="margin-bottom: 20px;">Ingin berdiskusi atau berkolaborasi dalam proyek kuliah? Silakan hubungi melalui kontak di bawah ini:</p>
